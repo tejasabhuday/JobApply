@@ -1,0 +1,133 @@
+# Policy registry. Verified 2026-12-08 against the official documents listed in
+# references/platform_policies.md. Update `policy_verified_on` when re-checked.
+platforms:
+  - platform: greenhouse
+    discovery_supported: true
+    public_job_api: true
+    auth_required: false
+    browser_access_permitted: true
+    application_preparation_supported: true
+    automated_submission_permitted: false
+    manual_submission_required: true
+    official_docs: https://docs.greenhouse.io/job-board.html
+    policy_verified_on: "2026-12-08"
+    rate_limit: "public board API; be polite (<=1 req/s)"
+    adapter_status: implemented
+    notes: "List/job endpoints public. POST /jobs/{id} requires a Basic Auth job board API key (employer side)."
+  - platform: lever
+    discovery_supported: true
+    public_job_api: true
+    auth_required: false
+    browser_access_permitted: true
+    application_preparation_supported: true
+    automated_submission_permitted: false
+    manual_submission_required: true
+    official_docs: https://github.com/lever/postings-api
+    policy_verified_on: "2026-12-08"
+    rate_limit: "100 postings per page; paginate with skip/limit"
+    adapter_status: implemented
+    notes: "Read-only postings API. Applying via API needs a company-issued key."
+  - platform: ashby
+    discovery_supported: true
+    public_job_api: true
+    auth_required: false
+    browser_access_permitted: true
+    application_preparation_supported: true
+    automated_submission_permitted: false
+    manual_submission_required: true
+    official_docs: https://developers.ashbyhq.com/docs/public-job-posting-api
+    policy_verified_on: "2026-12-08"
+    rate_limit: "no pagination, one request per board"
+    adapter_status: implemented
+    notes: "Public posting API only; submission endpoints are authenticated employer APIs."
+  - platform: smartrecruiters
+    discovery_supported: true
+    public_job_api: true
+    auth_required: false
+    browser_access_permitted: true
+    application_preparation_supported: true
+    automated_submission_permitted: false
+    manual_submission_required: true
+    official_docs: https://developers.smartrecruiters.com/
+    policy_verified_on: "2026-12-08"
+    rate_limit: "100 postings per page"
+    adapter_status: implemented
+    notes: "Postings API is public; applying is candidate-facing."
+  - platform: workday
+    discovery_supported: false
+    public_job_api: false
+    auth_required: true
+    browser_access_permitted: true
+    application_preparation_supported: true
+    automated_submission_permitted: false
+    manual_submission_required: true
+    official_docs: https://www.workday.com/
+    policy_verified_on: "2026-12-08"
+    rate_limit: "undocumented tenant CXS endpoint; often bot-protected"
+    adapter_status: manual_only
+    notes: "CXS endpoint is undocumented and frequently blocked; adapter returns nothing rather than evading protection."
+  - platform: workable
+    discovery_supported: false
+    public_job_api: false
+    auth_required: false
+    browser_access_permitted: true
+    application_preparation_supported: true
+    automated_submission_permitted: false
+    manual_submission_required: true
+    official_docs: https://workable.com/
+    policy_verified_on: "2026-12-08"
+    rate_limit: "account widget API redirects to Cloudflare challenge"
+    adapter_status: unsupported
+    notes: "Widget endpoint blocked from non-browser clients; discovered jobs are queued for manual submission."
+  - platform: linkedin
+    discovery_supported: false
+    public_job_api: false
+    auth_required: true
+    browser_access_permitted: false
+    application_preparation_supported: true
+    automated_submission_permitted: false
+    manual_submission_required: true
+    official_docs: https://www.linkedin.com/help/linkedin/answer/a1341387
+    policy_verified_on: "2026-12-08"
+    rate_limit: n/a
+    adapter_status: manual_only
+    notes: "User Agreement prohibits unauthorised automation/bots/AI agents. Search-engine-indexed listings only; apply manually."
+  - platform: indeed
+    discovery_supported: false
+    public_job_api: false
+    auth_required: true
+    browser_access_permitted: false
+    application_preparation_supported: true
+    automated_submission_permitted: false
+    manual_submission_required: true
+    official_docs: https://in.indeed.com/legal
+    policy_verified_on: "2026-12-08"
+    rate_limit: n/a
+    adapter_status: manual_only
+    notes: "Terms prohibit automating the Indeed Apply process outside official vendor integrations."
+  - platform: naukri
+    discovery_supported: false
+    public_job_api: false
+    auth_required: true
+    browser_access_permitted: false
+    application_preparation_supported: true
+    automated_submission_permitted: false
+    manual_submission_required: true
+    official_docs: https://www.naukri.com/naukri360/neo-auto-apply-job-agent
+    policy_verified_on: "2026-12-08"
+    rate_limit: n/a
+    adapter_status: manual_only
+    notes: "Naukri sells its own auto-apply agent (NEO); third-party automation is not authorised. Queue for manual apply."
+  - platform: generic
+    discovery_supported: true
+    public_job_api: false
+    auth_required: false
+    browser_access_permitted: true
+    application_preparation_supported: true
+    automated_submission_permitted: false
+    manual_submission_required: true
+    official_docs: https://schema.org/JobPosting
+    policy_verified_on: "2026-12-08"
+    rate_limit: "robots.txt enforced"
+    adapter_status: implemented
+    notes: "JSON-LD JobPosting extraction from official company career pages, robots.txt permitting."

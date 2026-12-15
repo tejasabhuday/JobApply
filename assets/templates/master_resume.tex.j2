@@ -1,0 +1,115 @@
+\documentclass[10pt]{article}
+% ---------------------------------------------------------------------------
+% Master resume template — reconstructed from the candidate's original CV:
+% US Letter, 0.5in side margins, Calibri (Carlito metric-compatible clone),
+% centred 26.8pt bold name, 10.1pt contact row with | separators, faux
+% small-caps section headings over a 0.4pt rule, bold employer + right-aligned
+% location, italic role + right-aligned dates, "•" bullets indented 35pt.
+%
+% The renderer only injects *escaped text*; no user/LLM content is ever
+% executed as LaTeX.
+% ---------------------------------------------------------------------------
+\usepackage[letterpaper,top=24pt,bottom=20pt,left=36pt,right=36pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{microtype}
+{{ font_setup }}
+\pagestyle{empty}
+\raggedright
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=black,linkcolor=black}
+\newcommand{\cvheading}[1]{ %
+  \par\vspace{9pt}%
+  {\fontsize{12}{14}\selectfont\addfontfeatures{LetterSpace=9} #1}\par
+  \vspace{1pt}%
+  \noindent\rule{\linewidth}{0.4pt}\par
+  \vspace{3pt}%
+}
+\newcommand{\cventry}[2]{ %
+  {\fontsize{11.4}{13}\selectfont\bfseries #1}\hfill{\fontsize{11.2}{13}\selectfont #2}\par
+  \vspace{1pt}%
+}
+\newcommand{\cvrole}[2]{ %
+  {\fontsize{10.2}{12}\selectfont\itshape #1}\hfill{\fontsize{10.2}{12}\selectfont\itshape #2}\par
+}
+\newcommand{\cvsubrole}[2]{ %
+  \hspace*{20pt}{\fontsize{10.2}{12}\selectfont\itshape #1}\hfill{\fontsize{10.2}{12}\selectfont\itshape #2}\par
+}
+\newcommand{\cvdegree}[2]{ %
+  {\fontsize{10.4}{12}\selectfont\itshape #1}\hfill{\fontsize{10.4}{12}\selectfont\itshape #2}\par
+}
+\newenvironment{cvbullets}{ %
+  \begin{itemize}[leftmargin=35pt,labelsep=5pt,itemsep=1pt,topsep=1.5pt,parsep=0pt,partopsep=0pt,label={\fontsize{8}{8}\selectfont\textbullet}]%
+  \fontsize{10.1}{12.1}\selectfont\raggedright
+}{\end{itemize}}
+\newcommand{\cvproject}[2]{ {\fontsize{10.1}{12.1}\selectfont\bfseries #1}{\fontsize{10.1}{12.1}\selectfont #2}\par}
+\newcommand{\cvskill}[2]{ {\fontsize{10.1}{12.1}\selectfont\bfseries #1}{\fontsize{10.1}{12.1}\selectfont #2}\par}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{26.8}{28}\selectfont\bfseries {{ name }}}\par
+  \vspace{3pt}
+  {\fontsize{10.1}{12}\selectfont {{ contact_line }}}
+\end{center}
+
+{% for section in sections %}
+{% if section.kind == "education" %}
+\cvheading{ {{ section.title }} }
+{% for e in section.entries %}
+\cventry{ {{ e.institution }} }{ {{ e.location }} }
+\cvdegree{ {{ e.degree_line }} }{ {{ e.date_line }} }
+{% if e.bullets %}
+\begin{cvbullets}
+{% for b in e.bullets %}
+  \item {{ b }}
+{% endfor %}
+\end{cvbullets}
+{% endif %}
+{% if not loop.last %}\vspace{3pt}{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if section.kind == "experience" %}
+\cvheading{ {{ section.title }} }
+{% for e in section.entries %}
+\cventry{ {{ e.employer }} }{ {{ e.location }} }
+{% for r in e.roles %}
+{% if r.indent %}
+\cvsubrole{ {{ r.title }} }{ {{ r.dates }} }
+{% else %}
+\cvrole{ {{ r.title }} }{ {{ r.dates }} }
+{% endif %}
+{% endfor %}
+{% if e.bullets %}
+\begin{cvbullets}
+{% for b in e.bullets %}
+  \item {{ b }}
+{% endfor %}
+\end{cvbullets}
+{% endif %}
+{% if not loop.last %}\vspace{4pt}{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if section.kind == "projects" %}
+\cvheading{ {{ section.title }} }
+{% for p in section.entries %}
+\cvproject{ {{ p.name }}: }{ {{ p.description }} }
+{% if not loop.last %}\vspace{1pt}{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if section.kind == "skills" %}
+\cvheading{ {{ section.title }} }
+{% for s in section.entries %}
+\cvskill{ {{ s["label"] }}: }{ {{ s["text"] }} }
+{% endfor %}
+{% endif %}
+{% endfor %}
+
+\end{document}

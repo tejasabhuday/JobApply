@@ -1,0 +1,31 @@
+# Allowlist of career sources. Nothing outside this list is ever read.
+# Paths are absolute or relative to the skill root. Add your own sources here.
+sources:
+  - id: cv-pdf
+    type: resume_pdf
+    path: ~/Downloads/CV - Tejas Abhuday Pandey (2).pdf
+    classification: public
+    confidentiality: public
+    auto_approve_disclosure: true
+    notes: "Original single-page resume. Layout reference for the LaTeX template."
+  - id: ppm-work-report
+    type: work_report
+    path: ~/PPM-2026-Work-Report.md
+    classification: professional
+    confidentiality: internal
+    auto_approve_disclosure: false
+    notes: "Philips internal performance report. Default: confidential, never disclosed verbatim."
+  - id: github-public
+    type: github_repo
+    repo: TejasAbhuday12
+    classification: personal
+    confidentiality: public
+    auto_approve_disclosure: false
+    notes: "Public GitHub repos only. Requires GITHUB_TOKEN to enumerate."
+deny_globs:
+  - "**/.env"
+  - "**/secrets/**"
+  - "**/*.pem"
+  - "**/*.key"
+  - "**/node_modules/**"
+  - "**/.git/objects/**"

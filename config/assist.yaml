@@ -1,0 +1,11 @@
+# The signed-in browser profile reused by discovery and unattended submission.
+# Log in once by hand (`job-apply --assist-login linkedin`), then every later
+# run reuses the cookie jar. No password is ever stored by job-apply.
+enabled: true
+risk_acknowledged_by: Tejas Abhuday Pandey
+risk_acknowledged_at: "2026-12-09"
+browser_profile_dir: private/browser-profile
+platforms:
+  linkedin: false   # excluded at the candidate's request
+  naukri: true
+  indeed: false

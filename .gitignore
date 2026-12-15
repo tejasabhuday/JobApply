@@ -1,0 +1,35 @@
+# --- private candidate data (never commit) ---
+profile/
+private/
+output/
+logs/
+data/
+database/
+.env
+
+# generated / binary assets fetched by scripts/setup.py
+assets/fonts/
+*.pdf
+*.db
+*.sqlite3
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# playright auth state
+playwright/.auth/
+state.json
+
+# tool caches
+.pytest_cache/
+.ruff_cache/
+
+# private working notes (internal endpoints, session ids)
+HANDOFF.md
+.DS_Store

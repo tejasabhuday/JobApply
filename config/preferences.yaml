@@ -1,0 +1,43 @@
+# Job-search preferences. Everything here is a default you can override per run.
+country: India
+role_families:
+  - ai_engineering
+  - sde
+  - software_engineering
+role_titles:
+  - AI Engineer
+  - Software Development Engineer
+  - Software Engineer
+locations:
+  - Bengaluru
+  - Hyderabad
+  - Gurugram
+  - Noida
+  - Delhi NCR
+  - Pune
+  - Mumbai
+  - Chennai
+  - Remote India
+experience_years_min: 0
+experience_years_preferred_max: 3
+applications_per_run: 200
+minimum_job_match_score: 75
+preferred_posting_age_days: 7
+maximum_posting_age_days: 30
+target_estimated_ats_score: 90
+max_resume_optimisation_iterations: 3
+execution_mode: review          # discovery | review | autonomous
+allow_remote_india: true
+max_search_requests: 120
+max_runtime_seconds: 5400
+max_application_attempts: 40
+request_timeout_seconds: 20
+per_host_min_interval_seconds: 0.8
+retry_limit: 5
+checkpoint_interval_seconds: 60
+# Facts the candidate has NOT provided stay null. The agent never guesses these.
+minimum_ctc_lpa: null
+current_ctc_lpa: 14.5
+expected_ctc_lpa: 16.0
+notice_period_days: 15
+willing_to_relocate: true

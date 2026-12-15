@@ -1,0 +1,47 @@
+match:
+  technical_skills: 0.30
+  relevant_experience: 0.25
+  role_alignment: 0.20
+  semantic_similarity: 0.10
+  seniority_compatibility: 0.10
+  location_compatibility: 0.05
+ats:
+  required_keywords: 0.30
+  relevant_experience: 0.25
+  semantic_relevance: 0.15
+  preferred_keywords: 0.10
+  project_relevance: 0.10
+  parsing_formatting: 0.10
+thresholds:
+  exceptional: 90
+  excellent: 85
+  strong: 75
+  review: 65
+  minimum_apply: 75
+  target_ats: 90
+# Only technically accurate equivalences. Used for matching, never to invent skills.
+skill_synonyms:
+  "LLM": ["large language model", "generative ai", "genai"]
+  "REST APIs": ["rest api", "http api", "restful"]
+  "CI/CD": ["continuous integration", "continuous delivery", "github actions"]
+  "Kubernetes": ["k8s"]
+  "Docker": ["containers", "containerisation", "containerization"]
+  "Speech-to-text": ["stt", "asr", "speech recognition"]
+  "Text-to-speech": ["tts", "speech synthesis"]
+  "Microsoft Teams": ["teams"]
+  "PyTorch": ["torch"]
+  "Observability": ["monitoring", "tracing", "opentelemetry"]
+  "Microservices": ["service oriented architecture", "soa"]
+  "OAuth": ["oauth2", "oidc", "openid connect", "sso"]
+  "PostgreSQL": ["postgres"]
+  "JavaScript": ["js"]
+  "TypeScript": ["ts"]
+  "Spring Boot": ["springboot", "spring"]
+  "Python": ["py"]
+role_family_keywords:
+  ai_engineering: ["llm", "generative ai", "machine learning", "voice ai", "agentic", "applied ai"]
+  sde: ["software development engineer", "sde"]
+  software_engineering: ["software engineer", "software developer", "member of technical staff"]
+  backend: ["backend", "back-end", "api", "microservices"]
+  fullstack: ["full stack", "fullstack", "frontend"]
+  platform: ["platform", "infrastructure", "devops", "sre"]

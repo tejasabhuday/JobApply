@@ -1,0 +1,51 @@
+# Bootstrap seeds only — every run expands these from search results, HN hiring
+# threads and company career pages. Format: "<platform>:<token>".
+board_seeds:
+  # Curated from live web research (verified to return India postings).
+  # A board token that stops working only produces a warning, never a failure.
+  - greenhouse:gitlab
+  - greenhouse:cognite
+  - greenhouse:gomotive
+  - greenhouse:6sense
+  - greenhouse:cloudflare
+  - greenhouse:zscaler
+  - greenhouse:turing
+  - greenhouse:emergenceai
+  - greenhouse:capco
+  - greenhouse:point72
+  - greenhouse:soundhoundinc
+  - greenhouse:abnormalsecurity
+  - greenhouse:logicmonitor
+  - greenhouse:headoutcareers
+  - greenhouse:harnessinc
+  - greenhouse:rhythmx-ai
+  - greenhouse:konovo
+  - greenhouse:groww
+  - greenhouse:zenoti
+  - greenhouse:databricks
+  - greenhouse:twilio
+  - greenhouse:stripe
+  - greenhouse:druva
+  - lever:hevodata
+  - lever:doxel
+  - lever:omnidian
+  - lever:auxia
+  - lever:acceldata
+  - lever:safe
+  - lever:meesho
+  - ashby:sycamore
+  - ashby:metaforms
+  - ashby:uptimeai
+  - ashby:telus-digital
+  - ashby:Wisdom-AI
+  - ashby:nightfall-ai
+  - ashby:level-ai
+  - ashby:Meraki-Labs
+  - ashby:ema
+  - ashby:atlan
+  - ashby:notion
+  - ashby:zapier
+hn_hiring_enabled: true
+generic_careers_enabled: true
+max_jobs_per_board: 200
+max_concurrent_requests: 6

@@ -1,0 +1,10 @@
+{
+  "venvPath": ".",
+  "venv": ".venv",
+  "pythonVersion": "3.14",
+  "include": ["job_apply", "tests", "scripts"],
+  "exclude": ["**/__pycache__", "output", "private", "profile", "data"],
+  "extraPaths": [".", "scripts"],
+  "reportMissingImports": true,
+  "typeCheckingMode": "basic"
+}
